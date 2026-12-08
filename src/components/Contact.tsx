@@ -1,46 +1,148 @@
-import { useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import emailjs from '@emailjs/browser';
-import { Send, CheckCircle, XCircle, Copy, Mail, Check } from 'lucide-react';
+import {
+  Check,
+  CheckCircle,
+  Copy,
+  Mail,
+  Phone,
+  Send,
+  XCircle,
+} from 'lucide-react';
+import { CONTACT } from '../data/profile';
+import type { ContactFormStatus, CopyField } from '../types';
+
+const COPIED_FEEDBACK_MS = 2000;
+
+const EMAILJS_SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+const EMAILJS_PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+const INPUT_CLASS =
+  'w-full rounded-lg border border-white/15 bg-navy-light/80 px-4 py-2.5 text-white placeholder:text-slate transition-colors duration-200 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-blue-500';
+
+interface ContactRowProps {
+  field: CopyField;
+  label: string;
+  value: string;
+  href: string;
+  icon: typeof Mail;
+  copyLabel: string;
+  copiedLabel: string;
+  isCopied: boolean;
+  onCopy: (field: CopyField, value: string) => void;
+}
+
+const ContactRow = ({
+  field,
+  label,
+  value,
+  href,
+  icon: Icon,
+  copyLabel,
+  copiedLabel,
+  isCopied,
+  onCopy,
+}: ContactRowProps) => (
+  <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <a
+      href={href}
+      className="flex cursor-pointer items-center gap-3 text-white transition-colors duration-200 hover:text-blue-300"
+    >
+      <Icon className="h-5 w-5 flex-shrink-0 text-blue-400" aria-hidden="true" />
+      <span className="flex flex-col text-left">
+        <span className="text-xs uppercase tracking-wider text-slate">
+          {label}
+        </span>
+        <span className="text-sm md:text-base">{value}</span>
+      </span>
+    </a>
+    <button
+      type="button"
+      onClick={() => onCopy(field, value)}
+      className="btn btn-primary w-full sm:w-auto"
+    >
+      {isCopied ? (
+        <>
+          <Check className="h-4 w-4" aria-hidden="true" />
+          {copiedLabel}
+        </>
+      ) : (
+        <>
+          <Copy className="h-4 w-4" aria-hidden="true" />
+          {copyLabel}
+        </>
+      )}
+    </button>
+  </div>
+);
 
 const Contact = () => {
   const { t } = useTranslation();
   const formRef = useRef<HTMLFormElement>(null);
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
-  const [copied, setCopied] = useState(false);
-  const email = "devopsciroperez@gmail.com";
+  const copyTimerRef = useRef<number | undefined>(undefined);
+  const [status, setStatus] = useState<ContactFormStatus>('idle');
+  const [copiedField, setCopiedField] = useState<CopyField | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formRef.current) return;
+  useEffect(() => {
+    return () => window.clearTimeout(copyTimerRef.current);
+  }, []);
 
+  const handleSubmit = async (
+    event: FormEvent<HTMLFormElement>
+  ): Promise<void> => {
+    event.preventDefault();
+    const form = formRef.current;
+    if (!form) return;
+
+    if (!EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID || !EMAILJS_PUBLIC_KEY) {
+      if (import.meta.env.DEV) {
+        console.error('EmailJS: faltan variables VITE_EMAILJS_* en .env');
+      }
+      setStatus('error');
+      return;
+    }
+
+    setStatus('sending');
     try {
-      setStatus('sending');
       await emailjs.sendForm(
-        import.meta.env.VITE_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
-        formRef.current,
-        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        form,
+        EMAILJS_PUBLIC_KEY
       );
       setStatus('success');
-      formRef.current.reset();
-    } catch (error) {
-      console.error('Error sending email:', error);
+      form.reset();
+    } catch (error: unknown) {
+      if (import.meta.env.DEV) {
+        console.error('EmailJS: no se pudo enviar el mensaje', error);
+      }
       setStatus('error');
     }
   };
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(email).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+  const copyValue = async (field: CopyField, value: string): Promise<void> => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = window.setTimeout(
+        () => setCopiedField(null),
+        COPIED_FEEDBACK_MS
+      );
+    } catch (error: unknown) {
+      if (import.meta.env.DEV) {
+        console.error('Clipboard: no se pudo copiar', error);
+      }
+    }
   };
 
   return (
-    <section id="contact" className="py-20">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="px-4 pb-32 pt-20 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-4xl">
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -50,115 +152,147 @@ const Contact = () => {
         >
           {t('contact.title')}
         </motion.h2>
-        
+        <p className="section-subtitle">{t('contact.intro')}</p>
+
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="mb-8 bg-white/5 rounded-lg p-4 backdrop-blur-sm flex flex-col md:flex-row items-center justify-between"
+          className="card-surface mb-8 space-y-4 p-5"
         >
-          <div className="flex items-center mb-4 md:mb-0">
-            <Mail className="w-5 h-5 mr-2 text-blue-500" />
-            <span className="text-sm md:text-base">{email}</span>
-          </div>
-          <button
-            onClick={copyEmail}
-            className="bg-blue-600 text-white px-4 py-2 rounded-md text-sm flex items-center hover:bg-blue-700 transition-colors"
-          >
-            {copied ? (
-              <>
-                <Check className="w-4 h-4 mr-2" />
-                {t('contact.copied')}
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4 mr-2" />
-                {t('contact.copyEmail')}
-              </>
-            )}
-          </button>
+          <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-light">
+            {t('contact.directContact')}
+          </h3>
+          <ContactRow
+            field="email"
+            label={t('contact.email')}
+            value={CONTACT.email}
+            href={`mailto:${CONTACT.email}`}
+            icon={Mail}
+            copyLabel={t('contact.copyEmail')}
+            copiedLabel={t('contact.copied')}
+            isCopied={copiedField === 'email'}
+            onCopy={(field, value) => void copyValue(field, value)}
+          />
+          <div className="border-t border-white/10" />
+          <ContactRow
+            field="phone"
+            label={t('contact.phone')}
+            value={CONTACT.phoneDisplay}
+            href={CONTACT.phoneHref}
+            icon={Phone}
+            copyLabel={t('contact.copyPhone')}
+            copiedLabel={t('contact.copied')}
+            isCopied={copiedField === 'phone'}
+            onCopy={(field, value) => void copyValue(field, value)}
+          />
         </motion.div>
 
         <motion.form
           ref={formRef}
-          onSubmit={handleSubmit}
+          onSubmit={(event) => void handleSubmit(event)}
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="space-y-6"
+          className="card-surface space-y-5 p-5 sm:p-6"
         >
-          <div>
-            <label htmlFor="from_name" className="block text-sm font-medium mb-2">
-              {t('contact.name')}
-            </label>
-            <input
-              type="text"
-              id="from_name"
-              name="from_name"
-              required
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-navy focus:border-transparent dark:bg-navy-light dark:border-navy-light"
-            />
+          <div className="grid gap-5 md:grid-cols-2">
+            <div>
+              <label
+                htmlFor="from_name"
+                className="mb-2 block text-sm font-medium text-white"
+              >
+                {t('contact.name')}
+              </label>
+              <input
+                type="text"
+                id="from_name"
+                name="from_name"
+                autoComplete="name"
+                maxLength={120}
+                required
+                className={INPUT_CLASS}
+              />
+            </div>
+            <div>
+              <label
+                htmlFor="from_email"
+                className="mb-2 block text-sm font-medium text-white"
+              >
+                {t('contact.email')}
+              </label>
+              <input
+                type="email"
+                id="from_email"
+                name="from_email"
+                autoComplete="email"
+                maxLength={160}
+                required
+                className={INPUT_CLASS}
+              />
+            </div>
           </div>
           <div>
-            <label htmlFor="from_email" className="block text-sm font-medium mb-2">
-              {t('contact.email')}
-            </label>
-            <input
-              type="email"
-              id="from_email"
-              name="from_email"
-              required
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-navy focus:border-transparent dark:bg-navy-light dark:border-navy-light"
-            />
-          </div>
-          <div>
-            <label htmlFor="subject" className="block text-sm font-medium mb-2">
+            <label
+              htmlFor="subject"
+              className="mb-2 block text-sm font-medium text-white"
+            >
               {t('contact.subject')}
             </label>
             <input
               type="text"
               id="subject"
               name="subject"
+              maxLength={160}
               required
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-navy focus:border-transparent dark:bg-navy-light dark:border-navy-light"
+              className={INPUT_CLASS}
             />
           </div>
           <div>
-            <label htmlFor="message" className="block text-sm font-medium mb-2">
+            <label
+              htmlFor="message"
+              className="mb-2 block text-sm font-medium text-white"
+            >
               {t('contact.message')}
             </label>
             <textarea
               id="message"
               name="message"
+              rows={5}
+              maxLength={4000}
               required
-              rows={4}
-              className="w-full px-4 py-2 rounded-lg border border-gray-300 focus:ring-2 focus:ring-navy focus:border-transparent dark:bg-navy-light dark:border-navy-light"
+              className={INPUT_CLASS}
             />
           </div>
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full bg-navy text-white dark:bg-white dark:text-navy px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity flex items-center justify-center space-x-2 disabled:opacity-50"
+            className="btn btn-primary w-full py-3 text-base disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <span>{t('contact.send')}</span>
-            {status === 'sending' ? (
-              <Send className="w-5 h-5 animate-pulse" />
-            ) : status === 'success' ? (
-              <CheckCircle className="w-5 h-5 text-green-500" />
+            <span>
+              {status === 'sending' ? t('contact.sending') : t('contact.send')}
+            </span>
+            {status === 'success' ? (
+              <CheckCircle className="h-5 w-5 text-green-300" aria-hidden="true" />
             ) : status === 'error' ? (
-              <XCircle className="w-5 h-5 text-red-500" />
+              <XCircle className="h-5 w-5 text-red-300" aria-hidden="true" />
             ) : (
-              <Send className="w-5 h-5" />
+              <Send
+                className={`h-5 w-5 ${status === 'sending' ? 'animate-pulse' : ''}`}
+                aria-hidden="true"
+              />
             )}
           </button>
-          {status === 'success' && (
-            <p className="text-green-600 text-center">{t('contact.success')}</p>
-          )}
-          {status === 'error' && (
-            <p className="text-red-600 text-center">{t('contact.error')}</p>
-          )}
+          <div role="status" aria-live="polite">
+            {status === 'success' && (
+              <p className="text-center text-green-300">{t('contact.success')}</p>
+            )}
+            {status === 'error' && (
+              <p className="text-center text-red-300">{t('contact.error')}</p>
+            )}
+          </div>
         </motion.form>
       </div>
     </section>

@@ -20,6 +20,37 @@ export type SectionName =
 export type SectionChangeHandler = (section: SectionName) => void;
 
 /* -------------------------------------------------------------------------- */
+/*  Perfil y contacto                                                         */
+/* -------------------------------------------------------------------------- */
+
+/** Archivo de CV descargable (uno por idioma). */
+export interface ResumeFile {
+  /** Ruta absoluta (`/archivo.pdf` si vive en public/) o URL completa. */
+  href: string;
+  /** Nombre sugerido al descargar. */
+  fileName: string;
+}
+
+export interface ContactInfo {
+  email: string;
+  /** Teléfono tal como se muestra y se copia. */
+  phoneDisplay: string;
+  /** Enlace `tel:` en formato internacional, sin espacios. */
+  phoneHref: string;
+}
+
+export interface SocialUrls {
+  github: string;
+  linkedin: string;
+}
+
+/** Estado del formulario de contacto (EmailJS). */
+export type ContactFormStatus = 'idle' | 'sending' | 'success' | 'error';
+
+/** Dato del bloque de contacto directo que se puede copiar al portapapeles. */
+export type CopyField = 'email' | 'phone';
+
+/* -------------------------------------------------------------------------- */
 /*  Proyectos                                                                 */
 /* -------------------------------------------------------------------------- */
 
@@ -108,4 +139,17 @@ export interface GalleryModalProps {
    * `(prev) => next`, que es como lo usan los botones siguiente/anterior.
    */
   setCurrentImageIndex: Dispatch<SetStateAction<number>>;
+}
+
+export interface ProjectCardProps {
+  project: Project;
+  /** Posición en la lista; solo se usa para escalonar la animación. */
+  index: number;
+  onOpenGallery: (project: Project) => void;
+}
+
+export interface ProjectLinkButtonProps {
+  link: ProjectLink;
+  /** Título ya traducido del proyecto, para el texto accesible del botón. */
+  projectTitle: string;
 }

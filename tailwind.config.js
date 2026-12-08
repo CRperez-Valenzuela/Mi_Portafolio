@@ -3,20 +3,14 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+      },
       colors: {
-        'navy': '#0A192F',
+        navy: '#0A192F',
         'navy-light': '#112240',
-        'slate': '#8892B0',
+        slate: '#8892B0',
         'slate-light': '#A8B2D1',
-      },
-      animation: {
-        'skill-progress': 'skill-progress 1s ease-out forwards',
-      },
-      keyframes: {
-        'skill-progress': {
-          '0%': { width: '0%' },
-          '100%': { width: 'var(--progress)' },
-        },
       },
     },
   },

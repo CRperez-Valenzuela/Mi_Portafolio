@@ -83,6 +83,7 @@
   },
   "contact": {
     "copyEmail": "Copiar correo",
+    "copyPhone": "Copiar teléfono",
     "copied": "¡Copiado!",
     "title": "Conectemos",
     "intro": "Cuéntame qué necesitas construir o automatizar y te respondo por correo.",
@@ -96,6 +97,19 @@
     "sending": "Enviando...",
     "success": "¡Mensaje enviado! Te responderé pronto.",
     "error": "No se pudo enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbeme directamente por correo."
+  },
+  "a11y": {
+    "goHome": "Ir al inicio",
+    "openMenu": "Abrir menú",
+    "closeMenu": "Cerrar menú",
+    "switchLanguage": "Cambiar idioma",
+    "scrollDown": "Ir a la sección Sobre mí",
+    "techStack": "Tecnologías usadas en este sitio",
+    "galleryDialog": "Galería de capturas",
+    "closeGallery": "Cerrar galería",
+    "previousImage": "Imagen anterior",
+    "nextImage": "Imagen siguiente",
+    "galleryImage": "Captura {{current}} de {{total}}"
   },
   "resume": {
     "download": "Descargar CV"

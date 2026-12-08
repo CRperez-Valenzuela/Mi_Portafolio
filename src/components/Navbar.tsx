@@ -1,179 +1,168 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Menu, X, Globe, Sun, Moon } from 'lucide-react';
-import { motion } from 'framer-motion';
-import { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Globe, Menu, X } from 'lucide-react';
+import { storeLanguage, toLanguage } from '../i18n/language';
+import type { Language, NavbarProps, SectionName } from '../types';
 
-const Navbar = ({ currentSection, onSectionChange }) => {
+type NavSection = Extract<SectionName, 'about' | 'skills' | 'projects' | 'contact'>;
+
+const NAV_SECTIONS: readonly NavSection[] = [
+  'about',
+  'skills',
+  'projects',
+  'contact',
+];
+
+const LANGUAGES: readonly Language[] = ['es', 'en'];
+
+const LOGO_URL =
+  'https://res.cloudinary.com/dmas5fdhw/image/upload/v1741296378/newlogo_wfrtiz.png';
+
+const Navbar = ({ currentSection, onSectionChange }: NavbarProps) => {
   const { t, i18n } = useTranslation();
-  const [isOpen, setIsOpen] = useState(false);
-  const [isDark, setIsDark] = useState(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
+  const activeLanguage = toLanguage(i18n.language);
 
-  useEffect(() => {
-    const darkMode = localStorage.getItem('darkMode') === 'true';
-    setIsDark(darkMode);
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-    }
-  }, []);
-
-  const toggleDarkMode = () => {
-    const newDarkMode = !isDark;
-    setIsDark(newDarkMode);
-    localStorage.setItem('darkMode', String(newDarkMode));
-    document.documentElement.classList.toggle('dark');
+  const toggleLanguage = (): void => {
+    const nextLanguage: Language = activeLanguage === 'en' ? 'es' : 'en';
+    void i18n.changeLanguage(nextLanguage);
+    storeLanguage(nextLanguage);
   };
 
-  const toggleLanguage = () => {
-    const newLang = i18n.language === 'en' ? 'es' : 'en';
-    i18n.changeLanguage(newLang);
-    localStorage.setItem('language', newLang);
+  const goTo = (section: SectionName): void => {
+    onSectionChange(section);
+    setIsOpen(false);
   };
 
-  const navItems = [
-    { key: 'about', label: t('nav.about') },
-    { key: 'skills', label: t('nav.skills') },
-    { key: 'projects', label: t('nav.projects') },
-    { key: 'contact', label: t('nav.contact') },
-  ];
+  const languageSwitch = (
+    <span className="flex items-center gap-1 text-xs font-semibold" aria-hidden="true">
+      {LANGUAGES.map((language, index) => (
+        <span key={language} className="flex items-center gap-1">
+          {index > 0 && <span className="text-slate">/</span>}
+          <span
+            className={
+              language === activeLanguage ? 'text-white' : 'text-slate'
+            }
+          >
+            {language.toUpperCase()}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
 
   return (
-    <nav className="fixed w-full bg-black/20 backdrop-blur-sm z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <motion.div
-            initial={{ x: -20, opacity: 0 }}
-            animate={{ x: 0, opacity: 1 }}
-            transition={{ duration: 0.5 }}
-            className="flex-shrink-0 cursor-pointer relative group"
-            onClick={() => onSectionChange('hero')}
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy/85 backdrop-blur-md">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <button
+            type="button"
+            onClick={() => goTo('hero')}
+            aria-label={t('a11y.goHome')}
+            className="flex-shrink-0 cursor-pointer rounded-lg transition-transform duration-200 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
           >
-            
-            <motion.img
-              src="https://res.cloudinary.com/dmas5fdhw/image/upload/v1741296378/newlogo_wfrtiz.png"
-              alt="CRP Logo"
-              className="relative h-20 w-auto"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.2 }}
+            <img
+              src={LOGO_URL}
+              alt="CRP"
+              className="h-14 w-auto"
+              decoding="async"
             />
-          </motion.div>
+          </button>
 
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-4">
-              {navItems.map((item) => (
-                <motion.button
-                  key={item.key}
-                  onClick={() => onSectionChange(item.key)}
-                  className={`relative group px-4 py-2 text-sm font-medium transition-colors ${
-                    currentSection === item.key ? 'text-white' : 'text-slate-light hover:text-white'
+          <div className="hidden items-center gap-1 md:flex">
+            {NAV_SECTIONS.map((section) => {
+              const isActive = currentSection === section;
+              return (
+                <button
+                  key={section}
+                  type="button"
+                  onClick={() => goTo(section)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`cursor-pointer border-b-2 px-4 py-2 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 ${
+                    isActive
+                      ? 'border-blue-400 text-white'
+                      : 'border-transparent text-slate-light hover:text-white'
                   }`}
-                  whileHover={{ scale: 1.05 }}
                 >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-300"
-                    initial={false}
-                    animate={currentSection === item.key ? { opacity: 0.3 } : { opacity: 0 }}
-                  />
-                  {item.label}
-                </motion.button>
-              ))}
-              <motion.button
-                onClick={toggleLanguage}
-                className="relative group p-2 rounded-full transition-colors"
-                whileHover={{ scale: 1.1 }}
-                aria-label="Toggle language"
-              >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-full blur opacity-0 group-hover:opacity-100 transition duration-300"
-                />
-                <Globe className="w-5 h-5 relative z-10 text-slate-light group-hover:text-white transition-colors" />
-              </motion.button>
-              <motion.button
-                onClick={toggleDarkMode}
-                className="relative group p-2 rounded-full transition-colors"
-                whileHover={{ scale: 1.1 }}
-                aria-label="Toggle dark mode"
-              >
-                
-                {/*<motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-full blur opacity-0 group-hover:opacity-100 transition duration-300"
-                />
-                {isDark ? (
-                  <Sun className="w-5 h-5 relative z-10 text-slate-light group-hover:text-white transition-colors" />
-                ) : (
-                  <Moon className="w-5 h-5 relative z-10 text-slate-light group-hover:text-white transition-colors" />
-                )}*/}
-              </motion.button>
-            </div>
+                  {t(`nav.${section}`)}
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={toggleLanguage}
+              aria-label={t('a11y.switchLanguage')}
+              title={t('a11y.switchLanguage')}
+              className="ml-2 flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3 py-1.5 text-slate-light transition-colors duration-200 hover:border-white/30 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
+            >
+              <Globe className="h-4 w-4" aria-hidden="true" />
+              {languageSwitch}
+            </button>
           </div>
 
-          <motion.button
-            onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden relative group p-2 rounded-lg"
-            whileHover={{ scale: 1.1 }}
-            aria-label="Toggle menu"
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? t('a11y.closeMenu') : t('a11y.openMenu')}
+            className="cursor-pointer rounded-lg p-2 text-slate-light transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 md:hidden"
           >
-            <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-300"
-            />
             {isOpen ? (
-              <X className="w-6 h-6 relative z-10 text-slate-light group-hover:text-white transition-colors" />
+              <X className="h-6 w-6" aria-hidden="true" />
             ) : (
-              <Menu className="w-6 h-6 relative z-10 text-slate-light group-hover:text-white transition-colors" />
+              <Menu className="h-6 w-6" aria-hidden="true" />
             )}
-          </motion.button>
+          </button>
         </div>
       </div>
 
-      {isOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="md:hidden bg-black/20 backdrop-blur-sm"
-        >
-          <div className="px-2 pt-2 pb-3 space-y-1">
-            {navItems.map((item) => (
-              <motion.button
-                key={item.key}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.2 }}
+            className="border-t border-white/10 bg-navy/95 md:hidden"
+          >
+            <div className="space-y-1 px-2 pb-3 pt-2">
+              {NAV_SECTIONS.map((section) => {
+                const isActive = currentSection === section;
+                return (
+                  <button
+                    key={section}
+                    type="button"
+                    onClick={() => goTo(section)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`w-full cursor-pointer rounded-lg px-4 py-3 text-left text-sm font-medium transition-colors duration-200 ${
+                      isActive
+                        ? 'bg-white/10 text-white'
+                        : 'text-slate-light hover:bg-white/5 hover:text-white'
+                    }`}
+                  >
+                    {t(`nav.${section}`)}
+                  </button>
+                );
+              })}
+              <button
+                type="button"
                 onClick={() => {
-                  onSectionChange(item.key);
+                  toggleLanguage();
                   setIsOpen(false);
                 }}
-                className={`relative group w-full text-left px-4 py-2 text-sm font-medium transition-colors ${
-                  currentSection === item.key ? 'text-white' : 'text-slate-light hover:text-white'
-                }`}
-                whileHover={{ scale: 1.02 }}
+                aria-label={t('a11y.switchLanguage')}
+                className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium text-slate-light transition-colors duration-200 hover:bg-white/5 hover:text-white"
               >
-                <motion.div
-                  className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-300"
-                  initial={false}
-                  animate={currentSection === item.key ? { opacity: 0.3 } : { opacity: 0 }}
-                />
-                {item.label}
-              </motion.button>
-            ))}
-            
-            {/* Botón de cambio de idioma en móvil */}
-            <motion.button
-              onClick={() => {
-                toggleLanguage();
-                setIsOpen(false);
-              }}
-              className="relative group w-full flex items-center px-4 py-2 text-sm font-medium text-slate-light hover:text-white transition-colors"
-              whileHover={{ scale: 1.02 }}
-              aria-label="Toggle language"
-            >
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-cyan-500/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition duration-300"
-              />
-              <Globe className="w-5 h-5 mr-2 relative z-10" />
-              <span className="relative z-10">
-                {i18n.language === 'en' ? 'Español' : 'English'}
-              </span>
-            </motion.button>
-          </div>
-        </motion.div>
-      )}
+                <Globe className="h-5 w-5" aria-hidden="true" />
+                {activeLanguage === 'en' ? 'Español' : 'English'}
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };

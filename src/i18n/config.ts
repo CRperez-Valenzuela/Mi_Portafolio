@@ -3,6 +3,7 @@ import { initReactI18next } from 'react-i18next';
 
 import translationEN from './en/translation.json';
 import translationES from './es/translation.json';
+import { getStoredLanguage } from './language';
 
 const resources = {
   en: {
@@ -13,15 +14,14 @@ const resources = {
   },
 };
 
-i18n
-  .use(initReactI18next)
-  .init({
-    resources,
-    lng: localStorage.getItem('language') || 'es',
-    fallbackLng: 'en',
-    interpolation: {
-      escapeValue: false,
-    },
-  });
+void i18n.use(initReactI18next).init({
+  resources,
+  lng: getStoredLanguage(),
+  fallbackLng: 'en',
+  supportedLngs: ['es', 'en'],
+  interpolation: {
+    escapeValue: false,
+  },
+});
 
 export default i18n;

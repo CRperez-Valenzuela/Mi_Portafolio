@@ -83,6 +83,7 @@
   },
   "contact": {
     "copyEmail": "Copy email",
+    "copyPhone": "Copy phone",
     "copied": "Copied!",
     "title": "Let's Connect",
     "intro": "Tell me what you need to build or automate and I'll reply by email.",
@@ -96,6 +97,19 @@
     "sending": "Sending...",
     "success": "Message sent! I'll get back to you soon.",
     "error": "Your message couldn't be sent. Check your connection and try again, or email me directly."
+  },
+  "a11y": {
+    "goHome": "Go to home",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "Switch language",
+    "scrollDown": "Go to the About section",
+    "techStack": "Technologies used on this site",
+    "galleryDialog": "Screenshot gallery",
+    "closeGallery": "Close gallery",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "galleryImage": "Screenshot {{current}} of {{total}}"
   },
   "resume": {
     "download": "Download Resume"
