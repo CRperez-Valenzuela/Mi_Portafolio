@@ -1,4 +1,7 @@
 {
+  "welcome": {
+    "text": "¡BIENVENIDO!"
+  },
   "nav": {
     "about": "Sobre mí",
     "skills": "Habilidades",
@@ -7,47 +10,92 @@
   },
   "hero": {
     "greeting": "¡Hola! Soy",
-    "role": "Desarrollador Full Stack con el Corazón de un Educador",
-    "cta": "Contáctame"
+    "role": "Full-Stack Web Developer & SaaS Architect",
+    "tagline": "Fundador de Astra Digital Solutions. Diseño y desarrollo suites SaaS modulares, agentes de IA y plataformas web listas para producción.",
+    "cta": "Contáctame",
+    "ctaProjects": "Ver proyectos"
   },
   "about": {
     "title": "Sobre Mí",
-    "description": "🚀 Desarrollador Full Stack con el corazón de un educador\n\nFusiono mi experiencia como profesor de inglés con mi pasión por el desarrollo web para crear soluciones digitales que no solo funcionan - comunican.\n\n✨ Mi ventaja diferencial: \nTraduzco la complejidad técnica en claridad. Mi background en educación me permite comunicar ideas complejas con precisión, liderar equipos diversos y entender profundamente las necesidades de los usuarios finales.\n\n🔍 Mi filosofía:\nCódigo limpio. Interfaces intuitivas. Soluciones que resuelven problemas reales.\n\n🌱 Actualmente explorando nuevas tecnologías y buscando proyectos desafiantes donde mi combinación única de habilidades pueda generar un impacto significativo.\n\n¿Buscando un desarrollador que combine excelencia técnica con muy buenas habilidades comunicativas? ¡Conversemos!"
+    "description": "Soy Ciro Ricardo Pérez Valenzuela, Full-Stack Web Developer & SaaS Architect y fundador de Astra Digital Solutions, mi estudio de desarrollo y suites SaaS.\n\nDiseño y construyo plataformas modulares multi-tenant, agentes conversacionales con IA y automatizaciones que conectan WhatsApp, calendarios, CRM y bases de datos en un solo flujo de trabajo.\n\nTrabajo con Node.js, TypeScript, React y PostgreSQL, con una arquitectura por capas pensada para escalar y reutilizarse: un núcleo común y módulos premium que se activan según lo que necesita cada cliente.\n\nMi experiencia en entornos corporativos me dio rigor con los procesos, los plazos y la comunicación con equipos multidisciplinarios. Además, cuento con inglés C2 Proficient (certificado EF SET), así que trabajo con clientes y equipos en español e inglés sin fricción.\n\n¿Tienes un producto que necesita escalar o un proceso que merece automatizarse? Conversemos."
   },
   "skills": {
     "title": "Habilidades Técnicas",
-    "frontend": "Desarrollo Frontend",
-    "backend": "Desarrollo Backend",
-    "database": "Gestión de Bases de Datos",
-    "tools": "Herramientas de Desarrollo"
+    "subtitle": "Las tecnologías con las que construyo productos de principio a fin.",
+    "categories": {
+      "backend": {
+        "title": "Backend y APIs",
+        "description": "Servicios escalables, integraciones y arquitectura multi-tenant."
+      },
+      "frontend": {
+        "title": "Frontend",
+        "description": "Interfaces rápidas, accesibles y adaptadas a cualquier pantalla."
+      },
+      "databases": {
+        "title": "Bases de Datos y Nube",
+        "description": "Datos seguros, infraestructura reproducible y despliegue continuo."
+      },
+      "ai": {
+        "title": "IA y Automatización",
+        "description": "Agentes y flujos que atienden, agendan y cobran sin intervención manual."
+      }
+    },
+    "items": {
+      "conversationalAgents": "Agentes conversacionales de IA 24/7",
+      "schedulingAssistants": "Asistentes de agendamiento",
+      "whatsappAutomation": "Recordatorios y flujos por WhatsApp",
+      "driveAutomation": "Automatización de Google Drive",
+      "crmAutomation": "Automatización de CRM centralizado"
+    }
   },
   "projects": {
     "title": "Proyectos",
+    "subtitle": "Plataformas en producción, suites SaaS y código abierto.",
     "viewGallery": "Ver Galería ({{count}} imágenes)",
+    "buttons": {
+      "live": "Ver en Vivo",
+      "video": "Ver Video Demo",
+      "github": "Código",
+      "comingSoon": "Próximamente"
+    },
+    "badges": {
+      "liveProduction": "En Producción",
+      "modularSaas": "SaaS Modular",
+      "saasSuite": "Suite SaaS",
+      "openSource": "Código Abierto"
+    },
+    "mayle": {
+      "title": "Mayle / LipGlow Secrets",
+      "description": "Plataforma web comercial con un asistente conversacional de IA disponible 24/7. Atiende consultas en lenguaje natural, presenta un catálogo interactivo y gestiona reservas automatizadas, todo conectado a un CRM centralizado."
+    },
+    "astraAcademy": {
+      "title": "Astra Academy",
+      "description": "Suite multi-tenant para la gestión educativa. Controla matrículas, cobranzas y morosidad, envía recordatorios preventivos por WhatsApp, exporta reportes financieros a CSV/Excel y crea carpetas automáticamente en Google Drive."
+    },
+    "astraHealthVet": {
+      "title": "Astra Health & Vet",
+      "description": "Sistema de gestión clínica con calendarios multiusuario sincronizados por especialidad y con duración de cita dinámica. Incluye un asistente virtual de agendamiento y módulos configurables."
+    },
     "countriesExplorer": {
-      "description": "Una aplicación web moderna que permite a los usuarios explorar información sobre diferentes países. Construida con React y TypeScript, con filtrado dinámico, funcionalidad de búsqueda e información detallada de países."
-    },
-    "ecommerce": {
-      "description": "Mi primer sitio web, construido utilizando solo HTML5 y CSS3. Este fue mi intento inicial de implementar CSS Grid mientras aplicaba principios fundamentales de desarrollo web."
-    },
-    "realEstate": {
-      "description": "Una plataforma inmobiliaria que muestra propiedades con información detallada. En ese momento, no tenía conocimiento de media queries o diseño responsivo."
-    },
-    "coffeeBlog": {
-      "description": "Un blog informativo sobre la cultura del café y técnicas de preparación."
+      "title": "Countries Explorer",
+      "description": "Aplicación web para explorar información de países. Construida con React y TypeScript, ofrece filtrado dinámico, búsqueda y fichas detalladas de cada país."
     }
-    },
+  },
   "contact": {
     "copyEmail": "Copiar correo",
-    "copied":  "¡Copiado!",
+    "copied": "¡Copiado!",
     "title": "Conectemos",
+    "intro": "Cuéntame qué necesitas construir o automatizar y te respondo por correo.",
+    "directContact": "Contacto directo",
+    "phone": "Teléfono",
     "name": "Nombre",
     "subject": "Asunto",
     "email": "Correo",
     "message": "Mensaje",
     "send": "Enviar Mensaje",
-    "success": "¡Mensaje enviado exitosamente!",
-    "error": "Hubo un error al enviar tu mensaje. Por favor intenta de nuevo."
+    "sending": "Enviando...",
+    "success": "¡Mensaje enviado! Te responderé pronto.",
+    "error": "No se pudo enviar tu mensaje. Revisa tu conexión e inténtalo de nuevo, o escríbeme directamente por correo."
   },
   "resume": {
     "download": "Descargar CV"

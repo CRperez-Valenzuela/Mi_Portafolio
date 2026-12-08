@@ -1,4 +1,7 @@
 {
+  "welcome": {
+    "text": "WELCOME!"
+  },
   "nav": {
     "about": "About",
     "skills": "Skills",
@@ -7,47 +10,92 @@
   },
   "hero": {
     "greeting": "Hello! I'm",
-    "role": "Full Stack Developer with an Educator's Heart",
-    "cta": "Get in touch"
+    "role": "Full-Stack Web Developer & SaaS Architect",
+    "tagline": "Founder of Astra Digital Solutions. I design and build modular SaaS suites, AI agents and production-ready web platforms.",
+    "cta": "Get in touch",
+    "ctaProjects": "View projects"
   },
   "about": {
     "title": "About Me",
-    "description": "🚀 Full Stack Developer with an Educator's Heart\n\nI blend my experience as an English teacher with my passion for web development to create digital solutions that don't just work - they communicate.\n\n✨ My Unique Edge: \nI translate technical complexity into clarity. My background in education enables me to communicate complex ideas precisely, lead diverse teams, and deeply understand end-user needs.\n\n🔍 My Philosophy:\nClean code. Intuitive interfaces. Solutions that solve real-world problems.\n\n🌱 Currently exploring new technologies and seeking challenging projects where my unique skill combination can make a meaningful impact.\n\nLooking for a developer who combines technical excellence with great communication skills? Let's talk!"
+    "description": "I'm Ciro Ricardo Pérez Valenzuela, a Full-Stack Web Developer & SaaS Architect and the founder of Astra Digital Solutions, my own development studio for SaaS suites.\n\nI design and build modular multi-tenant platforms, AI conversational agents and automations that connect WhatsApp, calendars, CRMs and databases into a single workflow.\n\nI work with Node.js, TypeScript, React and PostgreSQL, using a layered architecture built to scale and be reused: a shared core plus premium modules that switch on according to each client's needs.\n\nMy experience in corporate environments gave me rigor with processes, deadlines and communication across multidisciplinary teams. I also hold C2 Proficient English (EF SET certified), so I work with clients and teams in English and Spanish without friction.\n\nHave a product that needs to scale or a process worth automating? Let's talk."
   },
   "skills": {
     "title": "Technical Skills",
-    "frontend": "Frontend Development",
-    "backend": "Backend Development",
-    "database": "Database Management",
-    "tools": "Development Tools"
-  },
-  "projects": {
-  "title": "Projects",
-    "viewGallery": "View Gallery ({{count}} images)",
-    "countriesExplorer": {
-      "description": "A modern web application that allows users to explore information about different countries. Built with React and TypeScript, featuring dynamic filtering, search functionality, and detailed country information."
+    "subtitle": "The technologies I use to build products end to end.",
+    "categories": {
+      "backend": {
+        "title": "Backend & APIs",
+        "description": "Scalable services, integrations and multi-tenant architecture."
+      },
+      "frontend": {
+        "title": "Frontend",
+        "description": "Fast, accessible interfaces that adapt to any screen."
+      },
+      "databases": {
+        "title": "Databases & Cloud",
+        "description": "Secure data, reproducible infrastructure and continuous delivery."
+      },
+      "ai": {
+        "title": "AI & Automation",
+        "description": "Agents and workflows that answer, schedule and collect without manual work."
+      }
     },
-    "ecommerce": {
-      "description": "My first website, built using only HTML5 and CSS3. This was my initial attempt at implementing CSS Grid while applying fundamental web development principles."
-    },
-    "realEstate": {
-      "description": "A real estate platform showcasing properties with detailed information. At the time, I had no knowledge of media queries or responsive design."
-    },
-    "coffeeBlog": {
-      "description": "An informative blog about coffee culture and brewing techniques."
+    "items": {
+      "conversationalAgents": "24/7 AI conversational agents",
+      "schedulingAssistants": "Scheduling assistants",
+      "whatsappAutomation": "WhatsApp reminders and workflows",
+      "driveAutomation": "Google Drive automation",
+      "crmAutomation": "Centralized CRM automation"
     }
   },
-    "contact": {
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Production platforms, SaaS suites and open source.",
+    "viewGallery": "View Gallery ({{count}} images)",
+    "buttons": {
+      "live": "Live Demo",
+      "video": "Watch Walkthrough",
+      "github": "Source Code",
+      "comingSoon": "Coming soon"
+    },
+    "badges": {
+      "liveProduction": "Live Production",
+      "modularSaas": "Modular SaaS",
+      "saasSuite": "SaaS Suite",
+      "openSource": "Open Source"
+    },
+    "mayle": {
+      "title": "Mayle / LipGlow Secrets",
+      "description": "Commercial web platform with a 24/7 AI conversational assistant. It answers questions in natural language, presents an interactive catalog and handles automated bookings, all connected to a centralized CRM."
+    },
+    "astraAcademy": {
+      "title": "Astra Academy",
+      "description": "Multi-tenant suite for education management. It tracks enrollments, billing and overdue payments, sends preventive WhatsApp reminders, exports financial reports to CSV/Excel and creates Google Drive folders automatically."
+    },
+    "astraHealthVet": {
+      "title": "Astra Health & Vet",
+      "description": "Clinic management system with multi-user calendars synced by specialty and dynamic appointment duration. It includes a virtual scheduling assistant and configurable modules."
+    },
+    "countriesExplorer": {
+      "title": "Countries Explorer",
+      "description": "Web app for exploring information about countries. Built with React and TypeScript, it offers dynamic filtering, search and a detailed page for each country."
+    }
+  },
+  "contact": {
     "copyEmail": "Copy email",
-    "copied":  "Copied!",
+    "copied": "Copied!",
     "title": "Let's Connect",
+    "intro": "Tell me what you need to build or automate and I'll reply by email.",
+    "directContact": "Direct contact",
+    "phone": "Phone",
     "name": "Name",
     "subject": "Subject",
     "email": "Email",
     "message": "Message",
     "send": "Send Message",
-    "success": "Message sent successfully!",
-    "error": "There was an error sending your message. Please try again."
+    "sending": "Sending...",
+    "success": "Message sent! I'll get back to you soon.",
+    "error": "Your message couldn't be sent. Check your connection and try again, or email me directly."
   },
   "resume": {
     "download": "Download Resume"
